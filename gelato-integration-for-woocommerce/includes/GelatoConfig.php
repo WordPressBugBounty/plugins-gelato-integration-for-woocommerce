@@ -12,7 +12,6 @@ class GelatoConfig
     const TEXT_DOMAIN = 'gelato-integration-for-woocommerce';
     const MENU_TITLE = 'Gelato';
     const MENU_SLUG = 'gelato-main-menu';
-    const PLUGIN_SLUG = 'gelato-integration-for-woocommerce/gelato-integration-for-woocommerce.php';
     const SHIPPING_METHOD_ID = 'gelato_shipping';
 
     const CONNECT_BASE_URL = 'https://dashboard.gelato.com';

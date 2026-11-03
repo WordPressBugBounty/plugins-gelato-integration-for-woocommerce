@@ -17,8 +17,6 @@ class GelatoMain
         add_action('admin_menu', [$this, 'add_gelato_main_menu']);
         add_action('admin_enqueue_scripts', [$this, 'add_styles']);
         add_action(GelatoConfig::RESET_ACTION, [$this, 'reset_connection']);
-        register_uninstall_hook(GelatoConfig::PLUGIN_SLUG, [__CLASS__, 'reset_connection']);
-        register_deactivation_hook(GelatoConfig::PLUGIN_SLUG, [__CLASS__, 'reset_connection']);
         add_action('rest_api_init', function () {
             register_rest_route('wc/v3', GelatoConfig::REST_RESET_ROUTE, [
                 'methods' => 'GET',
