@@ -194,13 +194,17 @@ class GelatoStatusChecker
     private function test_connection_from_gelato_to_wc()
     {
         $url = GelatoApiClientFactory::API_HOST . GelatoApiClientFactory::API_STATUS_URL;
-        $response = wp_remote_get(
-            $url . '?host=' . rawurlencode(get_option('home'))
-                . '&appHandle=' . rawurlencode(GelatoConfig::APP_HANDLE),
-            [
-                'host' => get_option('home')
-            ]
+        $home = (string) get_option('home');
+        $url .= '?host=' . rawurlencode($home) . '&appHandle=' . rawurlencode(GelatoConfig::APP_HANDLE);
+        $headers = (new GelatoRequestSigner())->get_headers(
+            'GET',
+            GelatoApiClientFactory::API_STATUS_URL,
+            GelatoRequestSigner::connection_health_payload($home, GelatoConfig::APP_HANDLE)
         );
+        $send = function (array $headers) use ($url, $home) {
+            return wp_remote_get($url, ['host' => $home, 'headers' => $headers]);
+        };
+        $response = GelatoRequestSigner::send_with_unsigned_retry($headers, $send);
         $bodyResponse = wp_remote_retrieve_body($response);
         $responseCode = wp_remote_retrieve_response_code($response);
 

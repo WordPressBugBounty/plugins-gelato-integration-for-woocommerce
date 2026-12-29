@@ -7,7 +7,7 @@ Author URI: https://gelato.com/
 Contributors: Gelato AS
 Requires at least: 3.8
 Tested up to: 7.0
-Stable tag: 1.3.3
+Stable tag: 1.3.5
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -106,3 +106,9 @@ Connecting Gelato with your WooCommerce store is easy:
 
 = 1.3.3 =
 * Deactivating or deleting the plugin removes its WooCommerce API keys and webhooks, including when WooCommerce is inactive
+
+= 1.3.4 =
+* Sign shipping rate and connection health requests to Gelato with the store's webhook secret
+
+= 1.3.5 =
+* Save the shopper's language on the order, so shipping notes can be sent in that language

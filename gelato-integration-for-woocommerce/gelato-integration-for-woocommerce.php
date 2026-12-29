@@ -4,14 +4,14 @@
  * Plugin Name: Gelato Integration for WooCommerce
  * Plugin URI: https://
  * Description: This plugin helps to connect your WooCommerce store with Gelato .
- * Version: 1.3.3
+ * Version: 1.3.5
  * Author: Gelato
  * Author URI: https://gelato.com
  * License: GPLv2 or later
  * Text Domain: gelato-integration-for-woocommerce
  */
 
-define('GELATO_VERSION', '1.3.3');
+define('GELATO_VERSION', '1.3.5');
 define('GELATO_MINIMUM_WP_VERSION', '4.0');
 
 if (!defined('ABSPATH')) {
@@ -54,11 +54,14 @@ class GelatoPlugin
         require_once GELATO_PLUGIN_DIR . 'includes/Pages/GelatoStatusPage.php';
         require_once GELATO_PLUGIN_DIR . 'includes/StatusChecker/GelatoStatusChecker.php';
         require_once GELATO_PLUGIN_DIR . 'includes/GelatoApiClientFactory.php';
+        require_once GELATO_PLUGIN_DIR . 'includes/GelatoOrderLocale.php';
+        require_once GELATO_PLUGIN_DIR . 'includes/GelatoRequestSigner.php';
         require_once GELATO_PLUGIN_DIR . 'includes/GelatoShipping.php';
         require_once GELATO_PLUGIN_DIR . 'includes/GelatoShippingApiClient.php';
 
         GelatoMain::init();
         GelatoShipping::init();
+        GelatoOrderLocale::init();
     }
 
     public static function get_asset_path()
